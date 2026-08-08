@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measuring the Cosmos: Interstellar Distances & Light-Years | Bilingual Science Exam Grade 7-9</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0b1d33;
+    --navy2: #122a47;
+    --deep: #071426;
+    --gold: #f5b942;
+    --gold-light: #ffd97a;
+    --star: #e8f4ff;
+    --teal: #2bb3a3;
+    --teal-dark: #1a7f74;
+    --purple: #7c5cbf;
+    --coral: #e76f51;
+    --green: #2a9d6f;
+    --blue: #3a7bd5;
+    --card-bg: #ffffff;
+    --lighter: #f4f7fc;
+    --border: #dfe7f0;
+    --dark-text: #1c2b3a;
+    --muted: #5b6b7c;
+    --shadow: 0 4px 20px rgba(7, 20, 38, 0.08);
+    --shadow-lg: 0 12px 40px rgba(7, 20, 38, 0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--dark-text);
+    background: linear-gradient(160deg, #f0f4fa 0%, #e7edf6 50%, #dde6f2 100%);
+    min-height: 100vh;
+  }
+  .thai { font-family: "Tahoma", "Times New Roman", serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  /* ===== COSMIC HEADER ===== */
+  .cosmic-header {
+    position: relative;
+    background: radial-gradient(ellipse at 20% 20%, #1e4d7b 0%, var(--navy) 45%, var(--deep) 100%);
+    border-radius: 22px;
+    padding: 36px 34px 30px;
+    color: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 22px;
+  }
+  .cosmic-header::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 50%),
+      radial-gradient(1px 1px at 25% 65%, #ffd 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 40% 30%, #fff 50%, transparent 50%),
+      radial-gradient(2px 2px at 55% 80%, #ffd 50%, transparent 50%),
+      radial-gradient(1px 1px at 65% 15%, #fff 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 78% 60%, #fff 50%, transparent 50%),
+      radial-gradient(1px 1px at 88% 35%, #ffd 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 95% 75%, #fff 50%, transparent 50%),
+      radial-gradient(1px 1px at 15% 85%, #fff 50%, transparent 50%);
+    opacity: .5;
+    pointer-events: none;
+  }
+  .cosmic-header > * { position: relative; z-index: 1; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge {
+    font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    padding: 3px 12px; border-radius: 30px; color: #fff;
+    background: linear-gradient(135deg, var(--gold), #d9901f); box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+  .badge.grade { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); }
+  .badge.time { background: linear-gradient(135deg, var(--purple), #5a3f96); }
+  .badge.dual { background: linear-gradient(135deg, var(--coral), #c24f32); }
+  .cosmic-header h1 {
+    font-size: 21pt; font-weight: 700; line-height: 1.3; letter-spacing: -.01em;
+    text-shadow: 0 2px 14px rgba(0,0,0,.4); margin-bottom: 2px;
+  }
+  .cosmic-header h2 {
+    font-size: 13pt; font-weight: 400; color: var(--gold-light); margin-bottom: 14px; font-family: Tahoma, "Times New Roman", serif;
+  }
+  .header-meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 10pt; color: #d6e6f7; }
+  .header-meta span b { color: var(--gold-light); }
+
+  /* ===== INFO PANEL ===== */
+  .info-strip {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px;
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  .info-field label { display: block; font-size: 8.5pt; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  .info-field input {
+    width: 100%; border: none; border-bottom: 1.8px dashed #aebccb; font-family: inherit;
+    font-size: 11pt; padding: 2px 0; outline: none; background: transparent; transition: border-color .2s;
+  }
+  .info-field input:focus { border-bottom-color: var(--gold); }
+
+  /* ===== SECTION CARDS ===== */
+  .section-card {
+    background: var(--card-bg); border-radius: 18px; box-shadow: var(--shadow);
+    border: 1px solid var(--border); margin-bottom: 26px; overflow: hidden;
+  }
+  .section-head {
+    position: relative; padding: 16px 22px;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    color: #fff; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .section-num {
+    width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--gold), #d9901f); color: var(--navy);
+    font-size: 17pt; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  }
+  .section-title { font-size: 13.5pt; font-weight: 700; flex: 1; }
+  .section-title .sub { display: block; font-size: 9pt; font-weight: 400; color: #bcd3ed; font-family: Tahoma, serif; }
+  .section-qs { font-size: 9pt; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); padding: 4px 12px; border-radius: 30px; }
+  .section-body { padding: 18px 22px 22px; }
+
+  /* ===== QUESTION ITEM ===== */
+  .q-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 10px;
+    margin-bottom: 14px; background: var(--lighter); position: relative;
+    transition: box-shadow .2s, transform .15s;
+  }
+  .q-item:hover { box-shadow: 0 4px 16px rgba(7,20,38,.07); transform: translateY(-1px); }
+  .q-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .q-num {
+    font-size: 11pt; font-weight: 800; color: var(--navy); background: #e3ecf8;
+    border: 1.5px solid var(--navy); min-width: 32px; height: 32px; padding: 0 8px;
+    display: flex; align-items: center; justify-content: center; border-radius: 8px;
+  }
+  .q-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .tag {
+    font-size: 7.8pt; font-weight: 700; padding: 2px 9px; border-radius: 20px; letter-spacing: .04em;
+  }
+  .tag.k { background: #e6f0ff; color: #1e5bb8; border: 1px solid #bcd4f5; }
+  .tag.s { background: #e4f7f0; color: #1a8a5c; border: 1px solid #b3e5d0; }
+  .tag.a { background: #fdeee7; color: #c24f32; border: 1px solid #f3c8ba; }
+  .tag.bloom { background: #f2ebff; color: #6a3fb8; border: 1px solid #d9c8f5; }
+  .q-en { font-size: 10pt; font-weight: 700; color: var(--dark-text); margin-bottom: 2px; }
+  .q-th { font-size: 9.5pt; color: #3e5165; margin-bottom: 8px; font-family: Tahoma, serif; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 16px; }
+  .opt {
+    display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; border-radius: 9px;
+    border: 1px solid transparent; background: #fff; transition: background .15s, border-color .15s;
+  }
+  .opt:hover { border-color: var(--gold); background: #fffaf0; cursor: pointer; }
+  .opt-letter { font-weight: 800; color: var(--navy); min-width: 16px; }
+  .opt label { cursor: pointer; }
+  .opt input[type="radio"] { accent-color: var(--teal); margin-top: 2px; cursor: pointer; }
+
+  /* ===== DIAGRAMS ===== */
+  .diagram-box {
+    border: 2px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 20px;
+    background: linear-gradient(180deg, #fff, #f7fafd);
+  }
+  .diagram-title {
+    font-size: 12pt; font-weight: 800; color: var(--navy); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+  }
+  .diagram-title .ic { font-size: 15pt; }
+  .diagram-sub { font-size: 9.5pt; color: var(--muted); margin-bottom: 14px; }
+  .analogy {
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+    padding: 16px; background: linear-gradient(135deg, #fff8e8, #fff3d6); border-radius: 12px; border: 1px dashed var(--gold);
+  }
+  .city {
+    text-align: center; background: #fff; border-radius: 12px; padding: 12px 18px; box-shadow: var(--shadow);
+    border-top: 4px solid var(--coral);
+  }
+  .city.b { border-top-color: var(--teal); }
+  .city .name { font-size: 11pt; font-weight: 800; color: var(--navy); }
+  .city .road { font-size: 8.5pt; color: var(--muted); }
+  .arrow { font-size: 20pt; color: var(--gold); font-weight: 800; }
+  .analogy-caption { width: 100%; text-align: center; font-size: 9.5pt; color: #8a6d1f; font-style: italic; }
+
+  .workflow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .wf-step {
+    flex: 1; min-width: 150px; background: #fff; border-radius: 12px; padding: 12px;
+    text-align: center; border: 1.5px solid var(--border); position: relative;
+  }
+  .wf-step .n {
+    width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px;
+  }
+  .wf-step .lbl { font-size: 9.5pt; font-weight: 700; color: var(--navy); }
+  .wf-step .val { font-size: 9pt; color: var(--muted); margin-top: 3px; }
+  .wf-arrow { align-self: center; font-size: 20pt; color: var(--teal); font-weight: 800; }
+  .wf-result {
+    flex: 1; min-width: 170px; background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #fff;
+    border-radius: 12px; padding: 14px; text-align: center;
+  }
+  .wf-result .big { font-size: 14pt; font-weight: 800; color: var(--gold); }
+  .wf-result .lbl { font-size: 9pt; color: #bcd3ed; }
+
+  /* ===== TABLES ===== */
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table.data {
+    width: 100%; border-collapse: collapse; font-size: 9.5pt; background: #fff;
+  }
+  table.data th {
+    background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #fff;
+    padding: 10px 12px; text-align: left; font-weight: 700; border: 1px solid #23405f;
+  }
+  table.data td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  table.data tbody tr:nth-child(even) { background: #f5f8fc; }
+  table.data tbody tr:hover { background: #eef4fb; }
+  table.data td .en { font-weight: 700; }
+  table.data td .th-t { color: #3e5165; font-family: Tahoma, serif; }
+
+  /* ===== SCALE GRAPHIC ===== */
+  .scale-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; padding: 10px 4px 0; }
+  .scale-bar {
+    flex: 1; text-align: center; border-radius: 6px 6px 0 0; color: #fff;
+    font-size: 7.5pt; font-weight: 700; padding: 6px 2px; min-width: 0; overflow: hidden;
+    transition: transform .2s; position: relative;
+  }
+  .scale-bar:hover { transform: scaleY(1.06); }
+  .scale-bar .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scale-bar .tm { display: block; font-size: 6.8pt; font-weight: 400; opacity: .9; }
+  .scale-label { text-align: right; font-size: 8.5pt; color: var(--muted); font-style: italic; padding: 4px 6px 0; }
+
+  /* ===== SMART ART: LOOK-BACK TIME ===== */
+  .time-machine {
+    position: relative; padding: 24px; border-radius: 14px; margin-top: 10px;
+    background: radial-gradient(ellipse at center, #0f2542 0%, var(--deep) 100%);
+    color: #fff; text-align: center; overflow: hidden;
+  }
+  .time-machine::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 30%, #fff 50%, transparent 50%),
+      radial-gradient(1px 1px at 30% 70%, #ffd 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 50% 25%, #fff 50%, transparent 50%),
+      radial-gradient(1px 1px at 70% 55%, #ffd 50%, transparent 50%),
+      radial-gradient(1px 1px at 85% 80%, #fff 50%, transparent 50%);
+    opacity: .6;
+  }
+  .time-machine .tm-title { font-size: 12pt; font-weight: 800; color: var(--gold); margin-bottom: 10px; position: relative; }
+  .tm-galaxies { display: flex; justify-content: space-between; align-items: center; gap: 6px; position: relative; flex-wrap: wrap; }
+  .tm-gal {
+    flex: 1; min-width: 90px; border-radius: 50%; aspect-ratio: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 8pt; font-weight: 700; color: #fff; border: 2px solid rgba(255,255,255,.4);
+  }
+  .tm-gal .age { font-size: 12pt; font-weight: 800; }
+  .g1 { background: radial-gradient(circle, #3a7bd5, #1e4d7b); }
+  .g2 { background: radial-gradient(circle, #2bb3a3, #1a7f74); }
+  .g3 { background: radial-gradient(circle, #f5b942, #d9901f); }
+  .g4 { background: radial-gradient(circle, #e76f51, #c24f32); }
+  .tm-beam { background: linear-gradient(90deg, transparent, rgba(245,185,66,.8), transparent); height: 3px; flex: .2; border-radius: 3px; }
+  .tm-caption { font-size: 8.5pt; color: #bcd3ed; margin-top: 10px; position: relative; }
+
+  /* ===== ANSWER KEY ===== */
+  .ans-key { background: #fff; border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 26px; overflow: hidden; }
+  .ans-head { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); color: #fff; padding: 16px 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ans-head .key-num { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--teal-dark); font-size: 16pt; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .ans-head h3 { font-size: 13pt; flex: 1; }
+  .toggle-btn {
+    background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.5); color: #fff;
+    padding: 6px 16px; border-radius: 30px; font-size: 9pt; font-weight: 700; cursor: pointer; transition: background .2s;
+  }
+  .toggle-btn:hover { background: rgba(255,255,255,.3); }
+  .ans-body { padding: 18px 22px; }
+  table.answers td:first-child { font-weight: 800; color: var(--navy); width: 70px; text-align: center; }
+  table.answers td:nth-child(2) { font-weight: 800; color: var(--teal-dark); width: 190px; }
+  table.answers td:nth-child(3) { width: 130px; }
+
+  /* ===== SKILL CHIPS ===== */
+  .skill-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .chip { padding: 5px 14px; border-radius: 30px; font-size: 8.5pt; font-weight: 700; border: 1.5px solid; }
+  .chip.k { background: #e6f0ff; color: #1e5bb8; border-color: #bcd4f5; }
+  .chip.s { background: #e4f7f0; color: #1a8a5c; border-color: #b3e5d0; }
+  .chip.a { background: #fdeee7; color: #c24f32; border-color: #f3c8ba; }
+  .chip.b { background: #f2ebff; color: #6a3fb8; border-color: #d9c8f5; }
+
+  /* ===== ACTION BAR ===== */
+  .action-bar {
+    position: sticky; bottom: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    background: rgba(11,29,51,.92); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.15);
+    padding: 12px 18px; border-radius: 40px; box-shadow: var(--shadow-lg); z-index: 100;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+    font-family: inherit; font-size: 10pt; font-weight: 700; padding: 9px 20px; border-radius: 30px;
+    transition: transform .15s, box-shadow .2s; color: #fff;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .btn.word { background: linear-gradient(135deg, #2b7bd5, #1e5bb8); }
+  .btn.print { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); }
+  .btn.top { background: linear-gradient(135deg, var(--gold), #d9901f); color: var(--navy); }
+
+  /* ===== FOOTER ===== */
+  .footer { text-align: center; color: var(--muted); font-size: 8.5pt; padding: 20px 0 10px; }
+  .footer b { color: var(--navy); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { background: #fff; font-size: 10pt; }
+    .wrap { max-width: 100%; padding: 10px; }
+    .action-bar { display: none !important; }
+    .cosmic-header { border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-card, .diagram-box, .ans-key { box-shadow: none; break-inside: avoid; }
+    .q-item { break-inside: avoid; }
+    .opts { grid-template-columns: 1fr 1fr; }
+    .info-strip { break-inside: avoid; }
+    table.data, table.answers { font-size: 8.5pt; }
+    .section-card, .diagram-box { border-radius: 8px; }
+  }
+  @media (max-width: 720px) {
+    .opts { grid-template-columns: 1fr; }
+    .info-strip { grid-template-columns: 1fr 1fr; }
+    .cosmic-header { padding: 24px 18px; }
+    .cosmic-header h1 { font-size: 16pt; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= COSMIC HEADER ================= -->
+  <header class="cosmic-header">
+    <div class="badge-row">
+      <span class="badge">Bilingual Science Exam</span>
+      <span class="badge grade">Grades 7–9</span>
+      <span class="badge time">⏱ 35 Minutes</span>
+      <span class="badge dual">40 Questions</span>
+    </div>
+    <h1>MEASURING THE COSMOS:<br>INTERSTELLAR DISTANCES & LIGHT-YEARS</h1>
+    <h2 class="thai">การวัดจักรวาล: ระยะห่างระหว่างดวงดาวและปีแสง</h2>
+    <div class="header-meta">
+      <span>Time: <b>35 Minutes</b></span>
+      <span>Items: <b>40 Multiple Choice</b></span>
+      <span>Skills: <b>K • S • A + Bloom's Higher-Tier</b></span>
+      <span>Date: <b>August 6, 2026</b></span>
+    </div>
+  </header>
+
+  <!-- ================= STUDENT INFO ================= -->
+  <div class="info-strip">
+    <div class="info-field">
+      <label>Student Name / ชื่อ-นามสกุล</label>
+      <input type="text" id="sname" placeholder="______________________">
+    </div>
+    <div class="info-field">
+      <label>Class / Sec</label>
+      <input type="text" id="sclass" placeholder="______">
+    </div>
+    <div class="info-field">
+      <label>No.</label>
+      <input type="text" id="sno" placeholder="___">
+    </div>
+    <div class="info-field">
+      <label>Date</label>
+      <input type="text" id="sdate" placeholder="August 6, 2026">
+    </div>
+  </div>
+
+  <!-- ================= INSTRUCTIONS ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">i</div>
+      <div class="section-title">Instructions <span class="sub">คำชี้แจง</span></div>
+    </div>
+    <div class="section-body" style="font-size:10pt;">
+      <p><b>English:</b> Select the <b>best answer</b> for each of the <b>40 multiple-choice questions</b>. Questions test <b>Knowledge (K)</b>, <b>Process Skills (S)</b>, <b>Scientific Attitudes (A)</b>, and <b>Bloom's Higher-Tier Thinking Skills</b>. All scientific notation is written in standard form using superscripts. Use the provided tables and diagrams to support your reasoning.</p>
+      <br>
+      <p class="thai"><b>ภาษาไทย:</b> ให้เลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียวสำหรับข้อสอบแบบปรนัย 40 ข้อ ข้อสอบวัดทักษะด้านความรู้ (K) ทักษะกระบวนการ (S) เจตคติทางวิทยาศาสตร์ (A) และทักษะการคิดขั้นสูงตามแนวคิดของบลูม (Bloom's Taxonomy) สัญกรณ์วิทยาศาสตร์ทั้งหมดเขียนในรูปแบบมาตรฐานพร้อมเลขชี้กำลัง โปรดใช้ตารางและแผนภาพที่ให้ไว้ประกอบการพิจารณา</p>
+    </div>
+  </div>
+
+  <!-- ================= DIAGRAM 1 ================= -->
+  <div class="diagram-box">
+    <div class="diagram-title"><span class="ic">🗺️</span> Diagram 1: Terrestrial Unit Problem — Bangkok to Chiang Mai Analogy</div>
+    <div class="diagram-sub">แผนภาพที่ 1: ปัญหาหน่วยวัดบนโลก — การเปรียบเทียบระหว่างกรุงเทพฯ ถึงเชียงใหม่</div>
+    <div class="analogy">
+      <div class="city">
+        <div class="name">Bangkok<br><span class="thai" style="font-weight:700;">กรุงเทพฯ</span></div>
+        <div class="road">Start<br>จุดเริ่มต้น</div>
+      </div>
+      <div class="arrow">➜➜➜</div>
+      <div class="city b">
+        <div class="name">Chiang Mai<br><span class="thai" style="font-weight:700;">เชียงใหม่</span></div>
+        <div class="road">≈ 700 km<br>ประมาณ 700 กม.</div>
+      </div>
+      <div class="analogy-caption">"Using kilometers in deep space is like measuring the distance from Bangkok to Chiang Mai in <b>millimeters</b>!"<br>การใช้กิโลเมตรวัดระยะทางในอวกาศเปรียบได้กับการวัดระยะทางจากกรุงเทพฯ ถึงเชียงใหม่ด้วยหน่วยมิลลิเมตร</div>
+    </div>
+  </div>
+
+  <!-- ================= DIAGRAM 2 ================= -->
+  <div class="diagram-box">
+    <div class="diagram-title"><span class="ic">⚙️</span> Diagram 2: 1 Light-Year Workflow</div>
+    <div class="diagram-sub">แผนภาพที่ 2: ขั้นตอนการคำนวณ 1 ปีแสง</div>
+    <div class="workflow">
+      <div class="wf-step">
+        <div class="n">1</div>
+        <div class="lbl">Seconds in 1 Julian Year<br><span class="thai" style="font-size:8pt;">จำนวนวินาทีใน 1 ปีจูเลียน</span></div>
+        <div class="val">365.25 days × 24 × 60 × 60<br>= <b>31,557,600 s</b></div>
+      </div>
+      <div class="wf-arrow">➜</div>
+      <div class="wf-step">
+        <div class="n">2</div>
+        <div class="lbl">Multiply by Speed of Light<br><span class="thai" style="font-size:8pt;">คูณด้วยความเร็วแสง</span></div>
+        <div class="val">31,557,600 s × 299,792,458 m/s<br>= <b>9.461 × 10<sup>15</sup> m</b></div>
+      </div>
+      <div class="wf-arrow">➜</div>
+      <div class="wf-result">
+        <div class="lbl">1 Light-Year / 1 ปีแสง</div>
+        <div class="big">9.461 × 10<sup>12</sup> km</div>
+        <div class="lbl">≈ 9.46 Trillion km</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 1 ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title">Section 1: Conceptual Foundations <span class="sub">ส่วนที่ 1: รากฐานแนวคิด</span></div>
+      <div class="section-qs">Q1 – Q8</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q1</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Understanding</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">Why are terrestrial measurement units like kilometers impractical for expressing interstellar distances?</div>
+        <div class="q-th">เหตุใดหน่วยวัดบนโลก เช่น กิโลเมตร จึงไม่เหมาะสมอย่างยิ่งในการใช้บอกระยะห่างระหว่างดวงดาว?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q1" id="q1a"><span class="opt-letter">A</span><label for="q1a">Kilometers change length due to Earth's rotation in space.</label></div>
+          <div class="opt"><input type="radio" name="q1" id="q1b"><span class="opt-letter">B</span><label for="q1b">Uncompressed numbers become excessively large, leading to calculation errors and loss of intuitive meaning.</label></div>
+          <div class="opt"><input type="radio" name="q1" id="q1c"><span class="opt-letter">C</span><label for="q1c">Light moves too slowly to be measured in kilometers.</label></div>
+          <div class="opt"><input type="radio" name="q1" id="q1d"><span class="opt-letter">D</span><label for="q1d">International law prohibits using kilometers outside Earth's atmosphere.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q2</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">Which statement correctly defines a light-year (ly)?</div>
+        <div class="q-th">ข้อใดนิยามความหมายของ 'ปีแสง' (ly) ได้ถูกต้องที่สุด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q2" id="q2a"><span class="opt-letter">A</span><label for="q2a">The exact time taken for Earth to complete one orbit around the Sun.</label></div>
+          <div class="opt"><input type="radio" name="q2" id="q2b"><span class="opt-letter">B</span><label for="q2b">The total distance a beam of light travels through a vacuum in one Julian year.</label></div>
+          <div class="opt"><input type="radio" name="q2" id="q2c"><span class="opt-letter">C</span><label for="q2c">The amount of light energy emitted by a star during one full year.</label></div>
+          <div class="opt"><input type="radio" name="q2" id="q2d"><span class="opt-letter">D</span><label for="q2d">The age of the universe measured from the Big Bang.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q3</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Sunlight takes approximately 8.3 minutes to travel to Earth. If the Sun were to suddenly stop emitting light, how would observers on Earth react?</div>
+        <div class="q-th">แสงอาทิตย์ใช้เวลาเดินทางมายังโลกประมาณ 8.3 นาที หากดวงอาทิตย์ดับลงทันที ผู้สังเกตบนโลกจะรับรู้ได้เมื่อใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q3" id="q3a"><span class="opt-letter">A</span><label for="q3a">Earth would become dark instantaneously within 0.001 seconds.</label></div>
+          <div class="opt"><input type="radio" name="q3" id="q3b"><span class="opt-letter">B</span><label for="q3b">Darkness would be experienced after a temporal delay of 8.3 minutes.</label></div>
+          <div class="opt"><input type="radio" name="q3" id="q3c"><span class="opt-letter">C</span><label for="q3c">Earth would remain illuminated for exactly 24 hours.</label></div>
+          <div class="opt"><input type="radio" name="q3" id="q3d"><span class="opt-letter">D</span><label for="q3d">It would take 1 light-year for the dark signal to reach us.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q4</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Understanding</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">In the course module analogy, using kilometers to measure space distances is compared to using which unit to measure the distance between Bangkok and Chiang Mai?</div>
+        <div class="q-th">ในการเปรียบเทียบจากบทเรียน การใช้กิโลเมตรวัดระยะทางในอวกาศ เปรียบได้กับการใช้หน่วยใดวัดระยะทางระหว่างกรุงเทพฯ ถึงเชียงใหม่?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q4" id="q4a"><span class="opt-letter">A</span><label for="q4a">Meters (เมตร)</label></div>
+          <div class="opt"><input type="radio" name="q4" id="q4b"><span class="opt-letter">B</span><label for="q4b">Millimeters (มิลลิเมตร)</label></div>
+          <div class="opt"><input type="radio" name="q4" id="q4c"><span class="opt-letter">C</span><label for="q4c">Centimeters (เซนติเมตร)</label></div>
+          <div class="opt"><input type="radio" name="q4" id="q4d"><span class="opt-letter">D</span><label for="q4d">Micrometers (ไมโครเมตร)</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q5</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Understanding</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">Why is light speed (c) maximum in a vacuum compared to other media?</div>
+        <div class="q-th">เหตุใดความเร็วแสง (c) จึงมีค่าสูงสุดในสุญญากาศเมื่อเทียบกับตัวกลางอื่น?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q5" id="q5a"><span class="opt-letter">A</span><label for="q5a">Vacuum contains dense particles that push light forward.</label></div>
+          <div class="opt"><input type="radio" name="q5" id="q5b"><span class="opt-letter">B</span><label for="q5b">A vacuum is completely devoid of matter that would absorb, scatter, or slow photon propagation.</label></div>
+          <div class="opt"><input type="radio" name="q5" id="q5c"><span class="opt-letter">C</span><label for="q5c">Gravity in a vacuum pulls light at infinite speed.</label></div>
+          <div class="opt"><input type="radio" name="q5" id="q5d"><span class="opt-letter">D</span><label for="q5d">Vacuum temperature is higher than planetary atmospheres.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q6</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">What is the primary cognitive root cause behind the common student misconception 'Light-year is a measure of time'?</div>
+        <div class="q-th">สาเหตุทางปัญญาหลัก (Cognitive Root Cause) ที่ทำให้นักเรียนสับสนว่า 'ปีแสงคือหน่วยของเวลา' คือข้อใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q6" id="q6a"><span class="opt-letter">A</span><label for="q6a">Mathematical inability to multiply large numbers.</label></div>
+          <div class="opt"><input type="radio" name="q6" id="q6b"><span class="opt-letter">B</span><label for="q6b">Linguistic interference from the everyday temporal word 'year'.</label></div>
+          <div class="opt"><input type="radio" name="q6" id="q6c"><span class="opt-letter">C</span><label for="q6c">Lack of access to modern astronomical telescopes.</label></div>
+          <div class="opt"><input type="radio" name="q6" id="q6d"><span class="opt-letter">D</span><label for="q6d">Confusion between gravity and light speed.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q7</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Understanding</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">What is the main goal of integrating Content and Language Integrated Learning (CLIL) in this science module?</div>
+        <div class="q-th">วัตถุประสงค์หลักของการจัดการเรียนรู้แบบ CLIL ในบทเรียนวิทยาศาสตร์นี้คืออะไร?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q7" id="q7a"><span class="opt-letter">A</span><label for="q7a">To replace science concepts entirely with English grammar drills.</label></div>
+          <div class="opt"><input type="radio" name="q7" id="q7b"><span class="opt-letter">B</span><label for="q7b">To advance bilingual scientific literacy alongside rigorous core science competencies.</label></div>
+          <div class="opt"><input type="radio" name="q7" id="q7c"><span class="opt-letter">C</span><label for="q7c">To eliminate Thai vocabulary from science education.</label></div>
+          <div class="opt"><input type="radio" name="q7" id="q7d"><span class="opt-letter">D</span><label for="q7d">To prepare students exclusively for non-scientific careers.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q8</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Evaluating</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">According to Thai Standard Sc 3.1 (4.3/1) and NGSS MS-ESS1-1, why must middle school students master cosmic scale units?</div>
+        <div class="q-th">ตามมาตรฐานการเรียนรู้ สว 3.1 และ NGSS ทำไมการเข้าใจสเกลจักรวาลจึงมีความสำคัญต่อผู้เรียน?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q8" id="q8a"><span class="opt-letter">A</span><label for="q8a">To memorize numbers for standardized testing only.</label></div>
+          <div class="opt"><input type="radio" name="q8" id="q8b"><span class="opt-letter">B</span><label for="q8b">To develop spatial reasoning and understand Earth's place within the vast architecture of the universe.</label></div>
+          <div class="opt"><input type="radio" name="q8" id="q8c"><span class="opt-letter">C</span><label for="q8c">To prove that Earth is the exact center of all galaxies.</label></div>
+          <div class="opt"><input type="radio" name="q8" id="q8d"><span class="opt-letter">D</span><label for="q8d">To calculate satellite television frequencies.</label></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SECTION 2 ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-title">Section 2: Speed of Light & Derivations <span class="sub">ส่วนที่ 2: ความเร็วแสงและการคำนวณหา</span></div>
+      <div class="section-qs">Q9 – Q16</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q9</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">What is the exact speed of light in a vacuum (c)?</div>
+        <div class="q-th">ความเร็วแสงที่แท้จริงในสุญญากาศ (c) มีค่าเท่าใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q9" id="q9a"><span class="opt-letter">A</span><label for="q9a">300,000,000 km/s</label></div>
+          <div class="opt"><input type="radio" name="q9" id="q9b"><span class="opt-letter">B</span><label for="q9b">299,792,458 m/s</label></div>
+          <div class="opt"><input type="radio" name="q9" id="q9c"><span class="opt-letter">C</span><label for="q9c">150,000,000 m/s</label></div>
+          <div class="opt"><input type="radio" name="q9" id="q9d"><span class="opt-letter">D</span><label for="q9d">9.461 × 10<sup>12</sup> m/s</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q10</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">How many times could a beam of light orbit Earth along the equator in just 1 second?</div>
+        <div class="q-th">ลำแสงสามารถเดินทางรอบเส้นศูนย์สูตรของโลกได้กี่รอบในเวลาเพียง 1 วินาที?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q10" id="q10a"><span class="opt-letter">A</span><label for="q10a">1.28 times</label></div>
+          <div class="opt"><input type="radio" name="q10" id="q10b"><span class="opt-letter">B</span><label for="q10b">7.5 times</label></div>
+          <div class="opt"><input type="radio" name="q10" id="q10c"><span class="opt-letter">C</span><label for="q10c">22.5 times</label></div>
+          <div class="opt"><input type="radio" name="q10" id="q10d"><span class="opt-letter">D</span><label for="q10d">365.25 times</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q11</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">In Step 1 of deriving a light-year, how many total seconds are calculated in one Julian year (365.25 days)?</div>
+        <div class="q-th">ในการคำนวณหาค่าปีแสง ขั้นตอนที่ 1 1 ปีจูเลียน (365.25 วัน) มีจำนวนกี่วินาที?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q11" id="q11a"><span class="opt-letter">A</span><label for="q11a">86,400 s</label></div>
+          <div class="opt"><input type="radio" name="q11" id="q11b"><span class="opt-letter">B</span><label for="q11b">31,557,600 s</label></div>
+          <div class="opt"><input type="radio" name="q11" id="q11c"><span class="opt-letter">C</span><label for="q11c">3,155,760 s</label></div>
+          <div class="opt"><input type="radio" name="q11" id="q11d"><span class="opt-letter">D</span><label for="q11d">525,600 s</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q12</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Using d = c × t, calculate the exact distance light travels in meters in one Julian year.</div>
+        <div class="q-th">ใช้สูตร d = c × t คำนวณหาระยะทางที่แสงเดินทางได้ในเวลา 1 ปีจูเลียนในหน่วยเมตร</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q12" id="q12a"><span class="opt-letter">A</span><label for="q12a">9,460,730,472,580,800 meters</label></div>
+          <div class="opt"><input type="radio" name="q12" id="q12b"><span class="opt-letter">B</span><label for="q12b">9,461,000,000 meters</label></div>
+          <div class="opt"><input type="radio" name="q12" id="q12c"><span class="opt-letter">C</span><label for="q12c">40,200,000,000,000 meters</label></div>
+          <div class="opt"><input type="radio" name="q12" id="q12d"><span class="opt-letter">D</span><label for="q12d">149,600,000,000 meters</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q13</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">If moonlight takes 1.28 seconds to reach Earth, what is the approximate Earth-Moon distance?</div>
+        <div class="q-th">หากแสงจากดวงจันทร์ใช้เวลา 1.28 วินาทีเดินทางถึงโลก ระยะทางระหว่างโลกถึงดวงจันทร์คือเท่าใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q13" id="q13a"><span class="opt-letter">A</span><label for="q13a">384,000 km</label></div>
+          <div class="opt"><input type="radio" name="q13" id="q13b"><span class="opt-letter">B</span><label for="q13b">1,500,000 km</label></div>
+          <div class="opt"><input type="radio" name="q13" id="q13c"><span class="opt-letter">C</span><label for="q13c">149,600,000 km</label></div>
+          <div class="opt"><input type="radio" name="q13" id="q13d"><span class="opt-letter">D</span><label for="q13d">300,000 km</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q14</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Understanding</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">Which algebraic rearrangement correctly solves for time (t) when distance (d) and speed of light (c) are known?</div>
+        <div class="q-th">สมการใดจัดรูปเพื่อหาค่าเวลา (t) ได้ถูกต้องเมื่อทราบระยะทาง (d) และความเร็วแสง (c)?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q14" id="q14a"><span class="opt-letter">A</span><label for="q14a">t = d × c</label></div>
+          <div class="opt"><input type="radio" name="q14" id="q14b"><span class="opt-letter">B</span><label for="q14b">t = d / c</label></div>
+          <div class="opt"><input type="radio" name="q14" id="q14c"><span class="opt-letter">C</span><label for="q14c">t = c / d</label></div>
+          <div class="opt"><input type="radio" name="q14" id="q14d"><span class="opt-letter">D</span><label for="q14d">t = d + c</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q15</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">If a sub-light probe travels at 10% of light speed (0.10c), how long will it take to reach a destination 1 light-year away?</div>
+        <div class="q-th">หากยานสำรวจเดินทางด้วยความเร็ว 10% ของความเร็วแสง (0.10c) จะใช้เวลานานเท่าใดในการเดินทางถึงเป้าหมายที่อยู่ห่าง 1 ปีแสง?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q15" id="q15a"><span class="opt-letter">A</span><label for="q15a">0.1 years</label></div>
+          <div class="opt"><input type="radio" name="q15" id="q15b"><span class="opt-letter">B</span><label for="q15b">10 years</label></div>
+          <div class="opt"><input type="radio" name="q15" id="q15c"><span class="opt-letter">C</span><label for="q15c">100 years</label></div>
+          <div class="opt"><input type="radio" name="q15" id="q15d"><span class="opt-letter">D</span><label for="q15d">1 year</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q16</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Converting 9,460,730,472,580,800 meters to kilometers yields approximately how many trillion kilometers?</div>
+        <div class="q-th">การแปลง 9.4607 × 10<sup>15</sup> เมตร เป็นกิโลเมตร ได้ค่าประมาณกี่ล้านล้านกิโลเมตร?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q16" id="q16a"><span class="opt-letter">A</span><label for="q16a">9.46 Trillion km</label></div>
+          <div class="opt"><input type="radio" name="q16" id="q16b"><span class="opt-letter">B</span><label for="q16b">94.6 Trillion km</label></div>
+          <div class="opt"><input type="radio" name="q16" id="q16c"><span class="opt-letter">C</span><label for="q16c">0.94 Trillion km</label></div>
+          <div class="opt"><input type="radio" name="q16" id="q16d"><span class="opt-letter">D</span><label for="q16d">946 Trillion km</label></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SECTION 3 ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-title">Section 3: Scientific Notation & AU <span class="sub">ส่วนที่ 3: สัญกรณ์วิทยาศาสตร์และหน่วยดาราศาสตร์ (AU)</span></div>
+      <div class="section-qs">Q17 – Q24</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q17</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Express the distance to Proxima Centauri (40,200,000,000,000 km) in correct standard scientific notation.</div>
+        <div class="q-th">เขียนระยะทางไป Proxima Centauri (40,200,000,000,000 กม.) ในรูปสัญกรณ์วิทยาศาสตร์</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q17" id="q17a"><span class="opt-letter">A</span><label for="q17a">40.2 × 10<sup>12</sup> km</label></div>
+          <div class="opt"><input type="radio" name="q17" id="q17b"><span class="opt-letter">B</span><label for="q17b">4.02 × 10<sup>13</sup> km</label></div>
+          <div class="opt"><input type="radio" name="q17" id="q17c"><span class="opt-letter">C</span><label for="q17c">0.402 × 10<sup>14</sup> km</label></div>
+          <div class="opt"><input type="radio" name="q17" id="q17d"><span class="opt-letter">D</span><label for="q17d">4.02 × 10<sup>12</sup> km</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q18</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">In the standard scientific notation format M × 10ⁿ, what constraint must coefficient M satisfy?</div>
+        <div class="q-th">ในรูปสัญกรณ์วิทยาศาสตร์ M × 10ⁿ ค่าสัมประสิทธิ์ M ต้องเป็นไปตามเงื่อนไขใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q18" id="q18a"><span class="opt-letter">A</span><label for="q18a">0 < M < 10</label></div>
+          <div class="opt"><input type="radio" name="q18" id="q18b"><span class="opt-letter">B</span><label for="q18b">1 ≤ M < 10</label></div>
+          <div class="opt"><input type="radio" name="q18" id="q18c"><span class="opt-letter">C</span><label for="q18c">1 < M ≤ 100</label></div>
+          <div class="opt"><input type="radio" name="q18" id="q18d"><span class="opt-letter">D</span><label for="q18d">M must be a whole integer.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q19</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">How is 1 Astronomical Unit (AU / หน่วยดาราศาสตร์) defined?</div>
+        <div class="q-th">1 หน่วยดาราศาสตร์ (AU) ถูกนิยามไว้ว่าอย่างไร?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q19" id="q19a"><span class="opt-letter">A</span><label for="q19a">The distance between the Earth and the Moon.</label></div>
+          <div class="opt"><input type="radio" name="q19" id="q19b"><span class="opt-letter">B</span><label for="q19b">The average distance between the Earth and the Sun (≈ 1.496 × 10<sup>8</sup> km).</label></div>
+          <div class="opt"><input type="radio" name="q19" id="q19c"><span class="opt-letter">C</span><label for="q19c">The diameter of the Solar System.</label></div>
+          <div class="opt"><input type="radio" name="q19" id="q19d"><span class="opt-letter">D</span><label for="q19d">The distance light travels in one hour.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q20</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">How many Astronomical Units (AU) are equivalent to 1 light-year?</div>
+        <div class="q-th">ระยะทาง 1 ปีแสง คิดเป็นกี่หน่วยดาราศาสตร์ (AU)?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q20" id="q20a"><span class="opt-letter">A</span><label for="q20a">1,000 AU</label></div>
+          <div class="opt"><input type="radio" name="q20" id="q20b"><span class="opt-letter">B</span><label for="q20b">63,241 AU</label></div>
+          <div class="opt"><input type="radio" name="q20" id="q20c"><span class="opt-letter">C</span><label for="q20c">300,000 AU</label></div>
+          <div class="opt"><input type="radio" name="q20" id="q20d"><span class="opt-letter">D</span><label for="q20d">9.461 × 10<sup>6</sup> AU</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q21</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Convert 5.8 × 10<sup>13</sup> km into light-years.</div>
+        <div class="q-th">แปลงระยะทาง 5.8 × 10<sup>13</sup> กม. ให้เป็นหน่วยปีแสง</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q21" id="q21a"><span class="opt-letter">A</span><label for="q21a">≈ 6.13 ly</label></div>
+          <div class="opt"><input type="radio" name="q21" id="q21b"><span class="opt-letter">B</span><label for="q21b">≈ 61.3 ly</label></div>
+          <div class="opt"><input type="radio" name="q21" id="q21c"><span class="opt-letter">C</span><label for="q21c">≈ 0.613 ly</label></div>
+          <div class="opt"><input type="radio" name="q21" id="q21d"><span class="opt-letter">D</span><label for="q21d">≈ 613 ly</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q22</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">Why is AU appropriate for solar system scale but inadequate for interstellar space?</div>
+        <div class="q-th">เหตุใดหน่วย AU จึงเหมาะกับระบบสุริยะแต่ไม่เหมาะกับการวัดระยะระหว่างดาวฤกษ์?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q22" id="q22a"><span class="opt-letter">A</span><label for="q22a">AU becomes negative outside the solar system.</label></div>
+          <div class="opt"><input type="radio" name="q22" id="q22b"><span class="opt-letter">B</span><label for="q22b">Interstellar distances in AU still result in inconveniently large numbers (hundreds of thousands of AU).</label></div>
+          <div class="opt"><input type="radio" name="q22" id="q22c"><span class="opt-letter">C</span><label for="q22c">The Sun's gravity destroys AU calculations outside the heliosphere.</label></div>
+          <div class="opt"><input type="radio" name="q22" id="q22d"><span class="opt-letter">D</span><label for="q22d">AU can only be measured during solar eclipses.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q23</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">A star in Cygnus is 61.2 ly from Earth. What is this distance in kilometers in scientific notation?</div>
+        <div class="q-th">ดาวฤกษ์ในกลุ่มดาวหงส์อยู่ห่าง 61.2 ปีแสง คิดเป็นกี่กิโลเมตรในรูปสัญกรณ์วิทยาศาสตร์?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q23" id="q23a"><span class="opt-letter">A</span><label for="q23a">5.79 × 10<sup>14</sup> km</label></div>
+          <div class="opt"><input type="radio" name="q23" id="q23b"><span class="opt-letter">B</span><label for="q23b">5.79 × 10<sup>12</sup> km</label></div>
+          <div class="opt"><input type="radio" name="q23" id="q23c"><span class="opt-letter">C</span><label for="q23c">57.9 × 10<sup>13</sup> km</label></div>
+          <div class="opt"><input type="radio" name="q23" id="q23d"><span class="opt-letter">D</span><label for="q23d">9.46 × 10<sup>15</sup> km</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q24</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Betelgeuse is located 6.07 × 10<sup>15</sup> km from Earth. Convert this distance to light-years.</div>
+        <div class="q-th">ดาวบีเทลจุสอยู่ห่าง 6.07 × 10<sup>15</sup> กม. จงแปลงเป็นปีแสง</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q24" id="q24a"><span class="opt-letter">A</span><label for="q24a">64.16 ly</label></div>
+          <div class="opt"><input type="radio" name="q24" id="q24b"><span class="opt-letter">B</span><label for="q24b">641.6 ly</label></div>
+          <div class="opt"><input type="radio" name="q24" id="q24c"><span class="opt-letter">C</span><label for="q24c">6,416 ly</label></div>
+          <div class="opt"><input type="radio" name="q24" id="q24d"><span class="opt-letter">D</span><label for="q24d">6.416 ly</label></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SECTION 4 ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-title">Section 4: Cosmic Scale Comparisons <span class="sub">ส่วนที่ 4: การเปรียบเทียบสเกลจักรวาล</span></div>
+      <div class="section-qs">Q25 – Q32</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Cosmic Scale Graphic -->
+      <div class="diagram-box" style="border-radius:12px; margin-bottom:16px;">
+        <div class="diagram-title" style="font-size:10.5pt;"><span class="ic">🌌</span> Cosmic Scale Logarithmic Chart — ระยะทางจากโลก (Log Scale)</div>
+        <div class="scale-row">
+          <div class="scale-bar" style="height:30px; background:linear-gradient(180deg,#3a7bd5,#24549a);"><span class="nm">Moon</span><span class="tm">1.28 s</span></div>
+          <div class="scale-bar" style="height:44px; background:linear-gradient(180deg,#2bb3a3,#1a7f74);"><span class="nm">Sun</span><span class="tm">8.3 min</span></div>
+          <div class="scale-bar" style="height:58px; background:linear-gradient(180deg,#f5b942,#d9901f);"><span class="nm">Voyager 1</span><span class="tm">22.5 h</span></div>
+          <div class="scale-bar" style="height:76px; background:linear-gradient(180deg,#e76f51,#c24f32);"><span class="nm">Proxima Centauri</span><span class="tm">4.25 ly</span></div>
+          <div class="scale-bar" style="height:96px; background:linear-gradient(180deg,#7c5cbf,#5a3f96);"><span class="nm">Milky Way Center</span><span class="tm">26,000 ly</span></div>
+          <div class="scale-bar" style="height:120px; background:linear-gradient(180deg,#122a47,#071426);"><span class="nm">Observable Universe</span><span class="tm">46.5 Billion ly</span></div>
+        </div>
+        <div class="scale-label">Logarithmic distance scale from Earth (Earth → Observable Universe)</div>
+      </div>
+
+      <!-- Table 1 -->
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Celestial Target</th><th>Distance in Light-Years</th><th>Light Travel Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Earth to Moon</td><td>4.06 × 10<sup>-8</sup> ly</td><td>1.28 Light-Seconds</td></tr>
+            <tr><td>Earth to Sun</td><td>1.58 × 10<sup>-5</sup> ly</td><td>8.3 Light-Minutes</td></tr>
+            <tr><td>Voyager 1 Spacecraft</td><td>2.56 × 10<sup>-3</sup> ly</td><td>22.5 Light-Hours</td></tr>
+            <tr><td>Proxima Centauri</td><td>4.25 ly</td><td>4.25 Light-Years</td></tr>
+            <tr><td>Milky Way Center</td><td>26,000 ly</td><td>26,000 Light-Years</td></tr>
+            <tr><td>Observable Universe Edge</td><td>46.5 Billion ly</td><td>46.5 Billion Light-Years</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q25</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">According to Table 1 (Cosmic Scale Benchmarks), which target is 22.5 light-hours away from Earth?</div>
+        <div class="q-th">จากตารางที่ 1 ในบทเรียน วัตถุใดอยู่ห่างจากโลกประมาณ 22.5 ชั่วโมงแสง?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q25" id="q25a"><span class="opt-letter">A</span><label for="q25a">The Moon</label></div>
+          <div class="opt"><input type="radio" name="q25" id="q25b"><span class="opt-letter">B</span><label for="q25b">Proxima Centauri</label></div>
+          <div class="opt"><input type="radio" name="q25" id="q25c"><span class="opt-letter">C</span><label for="q25c">Voyager 1 Spacecraft</label></div>
+          <div class="opt"><input type="radio" name="q25" id="q25d"><span class="opt-letter">D</span><label for="q25d">Center of Milky Way</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q26</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">Arrange the following cosmic targets in order of increasing distance from Earth: [1] Proxima Centauri, [2] Moon, [3] Milky Way Center, [4] Sun.</div>
+        <div class="q-th">เรียงลำดับระยะทางจากใกล้โลกไปไกลที่สุด: [1] Proxima Centauri, [2] ดวงจันทร์, [3] ศูนย์กลางทางช้างเผือก, [4] ดวงอาทิตย์</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q26" id="q26a"><span class="opt-letter">A</span><label for="q26a">[2] Moon → [4] Sun → [1] Proxima Centauri → [3] Milky Way Center</label></div>
+          <div class="opt"><input type="radio" name="q26" id="q26b"><span class="opt-letter">B</span><label for="q26b">[4] Sun → [2] Moon → [1] Proxima Centauri → [3] Milky Way Center</label></div>
+          <div class="opt"><input type="radio" name="q26" id="q26c"><span class="opt-letter">C</span><label for="q26c">[2] Moon → [1] Proxima Centauri → [4] Sun → [3] Milky Way Center</label></div>
+          <div class="opt"><input type="radio" name="q26" id="q26d"><span class="opt-letter">D</span><label for="q26d">[1] Proxima Centauri → [2] Moon → [4] Sun → [3] Milky Way Center</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q27</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Evaluating</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">The observable universe boundary is 46.5 Billion ly away, yet the universe is 13.8 Billion years old. Why does distance exceed cosmic age?</div>
+        <div class="q-th">ขอบเขตจักรวาลที่สังเกตได้อยู่ที่ 46.5 พันล้านปีแสง แต่จักรวาลมีอายุเพียง 13.8 พันล้านปี เหตุใดระยะทางจึงมากกว่าอายุจักรวาล?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q27" id="q27a"><span class="opt-letter">A</span><label for="q27a">Light traveled in a circle.</label></div>
+          <div class="opt"><input type="radio" name="q27" id="q27b"><span class="opt-letter">B</span><label for="q27b">The metric expansion of space expanded the physical distance while light was traveling.</label></div>
+          <div class="opt"><input type="radio" name="q27" id="q27c"><span class="opt-letter">C</span><label for="q27c">Telescopes distort real distances.</label></div>
+          <div class="opt"><input type="radio" name="q27" id="q27d"><span class="opt-letter">D</span><label for="q27d">Light speed was slower in the past.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q28</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Remembering</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">How far is the center of the Milky Way galaxy from Earth?</div>
+        <div class="q-th">จุดศูนย์กลางของกาแล็กซีทางช้างเผือกอยู่ห่างจากโลกเป็นระยะทางเท่าใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q28" id="q28a"><span class="opt-letter">A</span><label for="q28a">4.25 light-years</label></div>
+          <div class="opt"><input type="radio" name="q28" id="q28b"><span class="opt-letter">B</span><label for="q28b">26,000 light-years</label></div>
+          <div class="opt"><input type="radio" name="q28" id="q28c"><span class="opt-letter">C</span><label for="q28c">2.5 million light-years</label></div>
+          <div class="opt"><input type="radio" name="q28" id="q28d"><span class="opt-letter">D</span><label for="q28d">46.5 billion light-years</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q29</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">What is the ratio of light travel time between Earth-Sun (8.3 light-minutes) and Earth-Moon (1.28 light-seconds)?</div>
+        <div class="q-th">อัตราส่วนเวลาเดินทางของแสงจากดวงอาทิตย์ (8.3 นาทีแสง) เทียบกับดวงจันทร์ (1.28 วินาทีแสง) คือประมาณเท่าใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q29" id="q29a"><span class="opt-letter">A</span><label for="q29a">Sun light takes ≈ 390 times longer than Moon light.</label></div>
+          <div class="opt"><input type="radio" name="q29" id="q29b"><span class="opt-letter">B</span><label for="q29b">Sun light takes ≈ 10 times longer.</label></div>
+          <div class="opt"><input type="radio" name="q29" id="q29c"><span class="opt-letter">C</span><label for="q29c">Sun light takes ≈ 6.5 times longer.</label></div>
+          <div class="opt"><input type="radio" name="q29" id="q29d"><span class="opt-letter">D</span><label for="q29d">They take equal time.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q30</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">If a telescope observes a flare on a star 10 light-years away in 2026, when did the physical flare occur?</div>
+        <div class="q-th">หากกล้องโทรทรรศน์ตรวจพบการปะทุของดาวฤกษ์ที่อยู่ห่าง 10 ปีแสง ในปี 2026 เหตุการณ์นั้นเกิดขึ้นจริงในปีใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q30" id="q30a"><span class="opt-letter">A</span><label for="q30a">2036</label></div>
+          <div class="opt"><input type="radio" name="q30" id="q30b"><span class="opt-letter">B</span><label for="q30b">2026</label></div>
+          <div class="opt"><input type="radio" name="q30" id="q30c"><span class="opt-letter">C</span><label for="q30c">2016</label></div>
+          <div class="opt"><input type="radio" name="q30" id="q30d"><span class="opt-letter">D</span><label for="q30d">2006</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q31</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">Where does the Solar System transition into true interstellar space on a logarithmic distance scale?</div>
+        <div class="q-th">บนสเกลลอการิทึม ขอบเขตของระบบสุริยะเปลี่ยนผ่านเข้าสู่อวกาศระหว่างดาวฤกษ์ที่บริเวณใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q31" id="q31a"><span class="opt-letter">A</span><label for="q31a">Past Earth's Moon orbit.</label></div>
+          <div class="opt"><input type="radio" name="q31" id="q31b"><span class="opt-letter">B</span><label for="q31b">Beyond the Kuiper Belt & Oort Cloud (around >1,000 to 100,000 AU).</label></div>
+          <div class="opt"><input type="radio" name="q31" id="q31c"><span class="opt-letter">C</span><label for="q31c">Inside the Sun's core.</label></div>
+          <div class="opt"><input type="radio" name="q31" id="q31d"><span class="opt-letter">D</span><label for="q31d">At the Andromeda Galaxy.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q32</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Applying</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">If a command signal is transmitted from Earth to Voyager 1 (22.5 light-hours away), how long must engineers wait to receive a return confirmation?</div>
+        <div class="q-th">หากส่งสัญญาณควบคุมจากโลกไปยัง Voyager 1 (ห่าง 22.5 ชั่วโมงแสง) วิศวกรต้องรอกี่ชั่วโมงจึงจะได้รับสัญญาณตอบกลับ?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q32" id="q32a"><span class="opt-letter">A</span><label for="q32a">22.5 hours</label></div>
+          <div class="opt"><input type="radio" name="q32" id="q32b"><span class="opt-letter">B</span><label for="q32b">45.0 hours</label></div>
+          <div class="opt"><input type="radio" name="q32" id="q32c"><span class="opt-letter">C</span><label for="q32c">12.0 hours</label></div>
+          <div class="opt"><input type="radio" name="q32" id="q32d"><span class="opt-letter">D</span><label for="q32d">Instantaneous</label></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SECTION 5 ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-title">Section 5: Look-Back Time & HOTS <span class="sub">ส่วนที่ 5: เวลาการมองย้อนอดีตและทักษะการคิดขั้นสูง</span></div>
+      <div class="section-qs">Q33 – Q40</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Time Machine Smart Art -->
+      <div class="time-machine">
+        <div class="tm-title">🕰️ "SPACE IS A TIME MACHINE" — อวกาศคือไทม์แมชชีน</div>
+        <div class="tm-galaxies">
+          <div class="tm-gal g1"><div class="age">Now</div>Today / วันนี้</div>
+          <div class="tm-beam"></div>
+          <div class="tm-gal g2"><div class="age">4.25 yr</div>Proxima Centauri</div>
+          <div class="tm-beam"></div>
+          <div class="tm-gal g3"><div class="age">26,000 yr</div>Milky Way Center</div>
+          <div class="tm-beam"></div>
+          <div class="tm-gal g4"><div class="age">2.5 M yr</div>Andromeda <span class="thai">แอนโดรเมดา</span></div>
+        </div>
+        <div class="tm-caption">The farther we look into space, the further back in time we see — because light speed (c) is finite.<br>ยิ่งมองออกไปไกลในอวกาศเท่าใด เราก็ยิ่งเห็นอดีตที่ไกลมากขึ้นเท่านั้น เนื่องจากความเร็วแสง (c) มีค่าจำกัด</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q33</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Evaluating</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">In November 2026, astronomers observe a supernova explosion 65 million light-years away. When did the star actually explode?</div>
+        <div class="q-th">ในเดือนพฤศจิกายน 2026 นักดาราศาสตร์สังเกตพบซูเปอร์โนวาที่อยู่ห่าง 65 ล้านปีแสง ดาวฤกษ์ดวงนั้นเกิดการระเบิดจริงเมื่อใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q33" id="q33a"><span class="opt-letter">A</span><label for="q33a">In November 2026.</label></div>
+          <div class="opt"><input type="radio" name="q33" id="q33b"><span class="opt-letter">B</span><label for="q33b">65 million years ago (during the Late Cretaceous / Early Paleogene boundary).</label></div>
+          <div class="opt"><input type="radio" name="q33" id="q33c"><span class="opt-letter">C</span><label for="q33c">65 years ago.</label></div>
+          <div class="opt"><input type="radio" name="q33" id="q33d"><span class="opt-letter">D</span><label for="q33d">It will explode 65 million years in the future.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q34</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Evaluating</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">Regarding the 65 Mly supernova scenario, were non-avian dinosaurs alive when light left that star?</div>
+        <div class="q-th">จากโจทย์ซูเปอร์โนวา 65 ล้านปีแสง ไดโนเสาร์ตระกูลดั้งเดิมยังมีชีวิตอยู่หรือไม่ขณะแสงเริ่มออกเดินทาง?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q34" id="q34a"><span class="opt-letter">A</span><label for="q34a">Yes, dinosaurs were abundant.</label></div>
+          <div class="opt"><input type="radio" name="q34" id="q34b"><span class="opt-letter">B</span><label for="q34b">No/Just extinct; mass extinction occurred ≈ 66 Mya, meaning early post-dinosaur mammals were recovering.</label></div>
+          <div class="opt"><input type="radio" name="q34" id="q34c"><span class="opt-letter">C</span><label for="q34c">Dinosaurs hadn't evolved yet.</label></div>
+          <div class="opt"><input type="radio" name="q34" id="q34d"><span class="opt-letter">D</span><label for="q34d">Humans were building pyramids.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q35</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Synthesis</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">Which fundamental property justifies the statement: 'Space is a time machine'?</div>
+        <div class="q-th">หลักการทางฟิสิกส์ใดสนับสนุนคำกล่าวที่ว่า 'อวกาศคือไทม์แมชชีน'?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q35" id="q35a"><span class="opt-letter">A</span><label for="q35a">Light travels at an infinite speed.</label></div>
+          <div class="opt"><input type="radio" name="q35" id="q35b"><span class="opt-letter">B</span><label for="q35b">Light speed in vacuum is finite (c), causing a temporal delay proportional to distance.</label></div>
+          <div class="opt"><input type="radio" name="q35" id="q35c"><span class="opt-letter">C</span><label for="q35c">Space contains black holes that reverse time.</label></div>
+          <div class="opt"><input type="radio" name="q35" id="q35d"><span class="opt-letter">D</span><label for="q35d">Stars move faster than light.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q36</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Understanding</span>
+            <span class="tag k">Domain: K</span>
+          </span>
+        </div>
+        <div class="q-en">The Andromeda Galaxy is 2.5 million light-years away. What are we observing when we look at Andromeda tonight?</div>
+        <div class="q-th">กาแล็กซีแอนโดรเมดาอยู่ห่าง 2.5 ล้านปีแสง เมื่อเรามองกาแล็กซีนี้ในคืนนี้ เรากำลังเห็นภาพอะไร?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q36" id="q36a"><span class="opt-letter">A</span><label for="q36a">Andromeda exactly as it exists right now in 2026.</label></div>
+          <div class="opt"><input type="radio" name="q36" id="q36b"><span class="opt-letter">B</span><label for="q36b">Andromeda as it existed 2.5 million years ago.</label></div>
+          <div class="opt"><input type="radio" name="q36" id="q36c"><span class="opt-letter">C</span><label for="q36c">A computer simulation predicted 2.5 million years ahead.</label></div>
+          <div class="opt"><input type="radio" name="q36" id="q36d"><span class="opt-letter">D</span><label for="q36d">The future collision with Earth.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q37</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Creating</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">An alien species in a galaxy 65 million light-years away points an ultra-powerful telescope at Earth today. What would they see?</div>
+        <div class="q-th">หากมนุษย์ต่างดาวในกาแล็กซีที่อยู่ห่าง 65 ล้านปีแสง ส่องกล้องมายังโลกในวันนี้ พวกเขาจะเห็นสิ่งใด?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q37" id="q37a"><span class="opt-letter">A</span><label for="q37a">Modern cities and cars on Earth.</label></div>
+          <div class="opt"><input type="radio" name="q37" id="q37b"><span class="opt-letter">B</span><label for="q37b">Prehistoric Earth environments populated by early post-dinosaur fauna.</label></div>
+          <div class="opt"><input type="radio" name="q37" id="q37c"><span class="opt-letter">C</span><label for="q37c">The formation of the Sun.</label></div>
+          <div class="opt"><input type="radio" name="q37" id="q37d"><span class="opt-letter">D</span><label for="q37d">Future Earth space stations.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q38</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Analyzing</span>
+            <span class="tag s">Domain: S</span>
+          </span>
+        </div>
+        <div class="q-en">As distance in light-years increases, what happens to our temporal view of celestial objects?</div>
+        <div class="q-th">เมื่อระยะทางในหน่วยปีแสงเพิ่มขึ้น ภาพเวลาที่เราเห็นวัตถุท้องฟ้าจะเป็นอย่างไร?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q38" id="q38a"><span class="opt-letter">A</span><label for="q38a">We see deeper into the object's future.</label></div>
+          <div class="opt"><input type="radio" name="q38" id="q38b"><span class="opt-letter">B</span><label for="q38b">We see further back into the object's history.</label></div>
+          <div class="opt"><input type="radio" name="q38" id="q38c"><span class="opt-letter">C</span><label for="q38c">Time stops completely.</label></div>
+          <div class="opt"><input type="radio" name="q38" id="q38d"><span class="opt-letter">D</span><label for="q38d">Image clarity increases infinitely.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q39</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Evaluating</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">Evaluate this claim: 'If engineers build a more sensitive camera sensor, we can observe Andromeda in real-time.'</div>
+        <div class="q-th">ประเมินข้อความนี้: 'หากวิศวกรสร้างเซนเซอร์กล้องที่ไวแสงขึ้น เราจะสามารถมองเห็นกาแล็กซีแอนโดรเมดาแบบเรียลไทม์ได้'</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q39" id="q39a"><span class="opt-letter">A</span><label for="q39a">True; sensor sensitivity increases light speed.</label></div>
+          <div class="opt"><input type="radio" name="q39" id="q39b"><span class="opt-letter">B</span><label for="q39b">False; sensor quality cannot bypass the physical speed of light limit in vacuum.</label></div>
+          <div class="opt"><input type="radio" name="q39" id="q39c"><span class="opt-letter">C</span><label for="q39c">True; digital processing removes temporal delay.</label></div>
+          <div class="opt"><input type="radio" name="q39" id="q39d"><span class="opt-letter">D</span><label for="q39d">False; because Andromeda emits no light.</label></div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-top">
+          <span class="q-num">Q40</span>
+          <span class="q-tags">
+            <span class="tag bloom">Bloom: Synthesis</span>
+            <span class="tag a">Domain: A</span>
+          </span>
+        </div>
+        <div class="q-en">Synthesize the core takeaway of this module: How does understanding light-years alter human perspective on space exploration?</div>
+        <div class="q-th">สังเคราะห์บทเรียน: การเข้าใจเรื่องปีแสงเปลี่ยนมุมมองของมนุษย์ต่อการสำรวจอวกาศอย่างไร?</div>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="q40" id="q40a"><span class="opt-letter">A</span><label for="q40a">It proves interstellar travel is instant using normal chemical rockets.</label></div>
+          <div class="opt"><input type="radio" name="q40" id="q40b"><span class="opt-letter">B</span><label for="q40b">It reveals space exploration as simultaneous historical archaeology across vast cosmic distances.</label></div>
+          <div class="opt"><input type="radio" name="q40" id="q40c"><span class="opt-letter">C</span><label for="q40c">It proves that stars are small lights inside Earth's atmosphere.</label></div>
+          <div class="opt"><input type="radio" name="q40" id="q40d"><span class="opt-letter">D</span><label for="q40d">It shows that mathematics is unnecessary in astronomy.</label></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= TABLE 2: CLIL VOCAB ================= -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">📚</div>
+      <div class="section-title">Table 2: CLIL Science Vocabulary Matrix <span class="sub">ตารางที่ 2: เมทริกซ์คำศัพท์วิทยาศาสตร์ CLIL (อังกฤษ – ไทย)</span></div>
+    </div>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>English Term</th>
+              <th>Thai Term (คำศัพท์ไทย)</th>
+              <th>Phonetic Read</th>
+              <th>Simple Definition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="en">Light-Year (ly)</td><td class="th-t">ปีแสง</td><td>ปี-แสง</td><td>Distance light travels in one Julian year.</td></tr>
+            <tr><td class="en">Speed of Light (c)</td><td class="th-t">ความเร็วแสง</td><td>ความ-เร็ว-แสง</td><td>Speed of light in vacuum (c ≈ 3.00 × 10<sup>8</sup> m/s).</td></tr>
+            <tr><td class="en">Look-Back Time</td><td class="th-t">เวลาการมองย้อนอดีต</td><td>เว-ลา-การ-มอง-ย้อน-อะ-ดีต</td><td>Time delay in light traveling across space.</td></tr>
+            <tr><td class="en">Interstellar Distance</td><td class="th-t">ระยะห่างระหว่างดาวฤกษ์</td><td>ระ-ยะ-ห่าง-ระ-หว่าง-ดาว-ฤกษ์</td><td>Physical distance separating star systems.</td></tr>
+            <tr><td class="en">Vacuum</td><td class="th-t">สุญญากาศ</td><td>สุน-ยา-กาศ</td><td>Space completely devoid of matter.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ANSWER KEY ================= -->
+  <div class="ans-key" id="answerKey">
+    <div class="ans-head">
+      <div class="key-num">🔑</div>
+      <h3>Master Answer Key & Detailed Rationale — เฉลยคำตอบและเหตุผลประกอบ</h3>
+      <button class="toggle-btn" onclick="toggleAnswers()">Show / Hide Answers</button>
+    </div>
+    <div class="ans-body" id="ansBody" style="display:none;">
+      <div class="skill-chips">
+        <span class="chip k">K — Knowledge / ความรู้</span>
+        <span class="chip s">S — Process Skills / ทักษะกระบวนการ</span>
+        <span class="chip a">A — Scientific Attitudes / เจตคติทางวิทยาศาสตร์</span>
+        <span class="chip b">Bloom's Higher-Tier Thinking</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data answers">
+          <thead>
+            <tr><th>Item</th><th>Correct Answer</th><th>Domain / Bloom</th><th>Scientific Rationale</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Q1</td><td>B</td><td>Understanding (K)</td><td>Raw uncompressed numbers in kilometers (e.g., Proxima Centauri = 40,200,000,000,000 km) cause exponential calculation errors and lose intuitive physical meaning for students.</td></tr>
+            <tr><td>Q2</td><td>B</td><td>Remembering (K)</td><td>A light-year is fundamentally a unit of LENGTH/DISTANCE, equal to the distance light travels in a vacuum over 365.25 days.</td></tr>
+            <tr><td>Q3</td><td>B</td><td>Applying (S)</td><td>Because light travels at a finite speed (c), events at a distance are observed with a time delay equal to d/c (8.3 minutes for the Sun).</td></tr>
+            <tr><td>Q4</td><td>B</td><td>Understanding (K)</td><td>The slide explicit analogy states: 'Using kilometers for space is like using millimeters to measure the distance between Bangkok and Chiang Mai.'</td></tr>
+            <tr><td>Q5</td><td>B</td><td>Understanding (K)</td><td>A vacuum is devoid of matter, preventing refractive index delays caused by atomic absorption and re-emission.</td></tr>
+            <tr><td>Q6</td><td>B</td><td>Analyzing (A)</td><td>The diagnostic matrix identifies 'Linguistic interference from everyday language' (the word 'year') as the primary root cause.</td></tr>
+            <tr><td>Q7</td><td>B</td><td>Understanding (K)</td><td>CLIL aims to build dual content knowledge and language proficiency, fostering global scientific literacy.</td></tr>
+            <tr><td>Q8</td><td>B</td><td>Evaluating (A)</td><td>Understanding scale builds system-thinking, spatial reasoning, and scientific perspective on Earth's cosmic position.</td></tr>
+            <tr><td>Q9</td><td>B</td><td>Remembering (K)</td><td>The exact defined speed of light in vacuum is c = 299,792,458 m/s (commonly approximated as 3.00 × 10<sup>8</sup> m/s).</td></tr>
+            <tr><td>Q10</td><td>B</td><td>Remembering (K)</td><td>At ≈ 300,000 km/s, dividing light speed by Earth's circumference (≈ 40,075 km) yields ≈ 7.5 orbits/second.</td></tr>
+            <tr><td>Q11</td><td>B</td><td>Applying (S)</td><td>365.25 days × 24 hrs/day × 60 min/hr × 60 s/min = 31,557,600 seconds.</td></tr>
+            <tr><td>Q12</td><td>A</td><td>Applying (S)</td><td>299,792,458 m/s × 31,557,600 s = 9,460,730,472,580,800 meters.</td></tr>
+            <tr><td>Q13</td><td>A</td><td>Applying (S)</td><td>Distance = 300,000 km/s × 1.28 s ≈ 384,000 km (3.84 × 10<sup>5</sup> km).</td></tr>
+            <tr><td>Q14</td><td>B</td><td>Understanding (K)</td><td>From d = c × t, dividing both sides by c gives t = d/c.</td></tr>
+            <tr><td>Q15</td><td>B</td><td>Analyzing (S)</td><td>Since time t = distance/speed = 1 ly / (0.10 ly/yr) = 10 years.</td></tr>
+            <tr><td>Q16</td><td>A</td><td>Applying (S)</td><td>Dividing by 1,000 yields ≈ 9.461 × 10<sup>12</sup> km, which is 9.46 Trillion Kilometers.</td></tr>
+            <tr><td>Q17</td><td>B</td><td>Applying (S)</td><td>Moving the decimal point 13 places left gives M = 4.02 (where 1 ≤ M < 10) and n = 13, so 4.02 × 10<sup>13</sup> km.</td></tr>
+            <tr><td>Q18</td><td>B</td><td>Remembering (K)</td><td>By convention, 1 ≤ M < 10 ensures a single non-zero digit to the left of the decimal.</td></tr>
+            <tr><td>Q19</td><td>B</td><td>Remembering (K)</td><td>1 AU is defined as the mean distance from Earth to the Sun, approximately 149,597,870 km (1.496 × 10<sup>8</sup> km).</td></tr>
+            <tr><td>Q20</td><td>B</td><td>Applying (S)</td><td>Dividing 1 ly (9.461 × 10<sup>12</sup> km) by 1 AU (1.496 × 10<sup>8</sup> km) ≈ 63,241 AU.</td></tr>
+            <tr><td>Q21</td><td>A</td><td>Analyzing (S)</td><td>(5.8 × 10<sup>13</sup>) / (9.461 × 10<sup>12</sup>) ≈ 6.13 light-years.</td></tr>
+            <tr><td>Q22</td><td>B</td><td>Analyzing (K)</td><td>Even nearest star Proxima Centauri is 268,770 AU away, making light-years a more practical unit for interstellar scales.</td></tr>
+            <tr><td>Q23</td><td>A</td><td>Applying (S)</td><td>61.2 × 9.461 × 10<sup>12</sup> km = 5.79 × 10<sup>14</sup> km.</td></tr>
+            <tr><td>Q24</td><td>B</td><td>Analyzing (S)</td><td>(6.07 × 10<sup>15</sup>) / (9.461 × 10<sup>12</sup>) = 641.58 ≈ 641.6 ly.</td></tr>
+            <tr><td>Q25</td><td>C</td><td>Remembering (K)</td><td>Voyager 1, human's most distant space probe, is at a distance of 2.56 × 10<sup>-3</sup> ly ≈ 22.5 light-hours.</td></tr>
+            <tr><td>Q26</td><td>A</td><td>Analyzing (S)</td><td>Moon (1.28 ls) < Sun (8.3 lm) < Proxima Centauri (4.25 ly) < Milky Way Center (26,000 ly).</td></tr>
+            <tr><td>Q27</td><td>B</td><td>Evaluating (A)</td><td>The expansion of space during light's travel time stretched the physical co-moving distance from 13.8 to 46.5 billion ly.</td></tr>
+            <tr><td>Q28</td><td>B</td><td>Remembering (K)</td><td>The supermassive black hole Sagittarius A* at our galaxy's center is approximately 26,000 light-years away.</td></tr>
+            <tr><td>Q29</td><td>A</td><td>Analyzing (S)</td><td>8.3 min = 498 seconds. 498 / 1.28 ≈ 389 times longer.</td></tr>
+            <tr><td>Q30</td><td>C</td><td>Applying (S)</td><td>Light takes 10 years to reach Earth. 2026 - 10 = 2016.</td></tr>
+            <tr><td>Q31</td><td>B</td><td>Analyzing (A)</td><td>The heliopause and outer Oort Cloud bounds the solar system before entering true interstellar vacuum.</td></tr>
+            <tr><td>Q32</td><td>B</td><td>Applying (S)</td><td>Round-trip time requires signal to travel to Voyager 1 (22.5 h) plus return signal travel (22.5 h) = 45.0 hours total.</td></tr>
+            <tr><td>Q33</td><td>B</td><td>Evaluating (A)</td><td>Because light took 65 million years to travel, we see the star as it existed 65 million years ago.</td></tr>
+            <tr><td>Q34</td><td>B</td><td>Evaluating (A)</td><td>The K-Pg mass extinction occurred ≈ 66 million years ago. At 65 Mya, light left just as early post-dinosaur mammals were diversifying.</td></tr>
+            <tr><td>Q35</td><td>B</td><td>Synthesis (A)</td><td>Finite light speed (c) creates an unavoidable look-back time delay; looking further into space equals looking further back into time.</td></tr>
+            <tr><td>Q36</td><td>B</td><td>Understanding (K)</td><td>Photons striking our eyes left Andromeda 2.5 million years ago, revealing its ancient past state.</td></tr>
+            <tr><td>Q37</td><td>B</td><td>Creating (A)</td><td>Light currently reaching their telescope left Earth 65 million years ago during the early Cenozoic era.</td></tr>
+            <tr><td>Q38</td><td>B</td><td>Analyzing (S)</td><td>Greater distance directly correlates with longer light travel time, exposing older cosmic history.</td></tr>
+            <tr><td>Q39</td><td>B</td><td>Evaluating (A)</td><td>Camera sensitivity only captures existing photons faster; it cannot speed up photon transit time across space.</td></tr>
+            <tr><td>Q40</td><td>B</td><td>Synthesis (A)</td><td>Understanding light-years transforms astronomy into observational archaeology, connecting spatial scale with cosmic history.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACTION BAR ================= -->
+  <div class="action-bar">
+    <button class="btn word" onclick="downloadWordReport()">📥 Download Grading Report (Word .doc)</button>
+    <button class="btn print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <button class="btn top" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆ Top</button>
+  </div>
+
+  <div class="footer">
+    <b>MEASURING THE COSMOS: INTERSTELLAR DISTANCES & LIGHT-YEARS</b><br>
+    Grade 7-9 Bilingual Science Exam | 35 Minutes | 40 Questions<br>
+    Designed for Thai Bilingual Education — CLIL Integrated | <span class="thai">ข้อสอบวิทยาศาสตร์สองภาษา ม.ต้น</span>
+  </div>
+</div>
+
+<script>
+  // ===== ANSWER KEY DATA =====
+  const ANSWERS = {
+    q1:"B", q2:"B", q3:"B", q4:"B", q5:"B", q6:"B", q7:"B", q8:"B",
+    q9:"B", q10:"B", q11:"B", q12:"A", q13:"A", q14:"B", q15:"B", q16:"A",
+    q17:"B", q18:"B", q19:"B", q20:"B", q21:"A", q22:"B", q23:"A", q24:"B",
+    q25:"C", q26:"A", q27:"B", q28:"B", q29:"A", q30:"C", q31:"B", q32:"B",
+    q33:"B", q34:"B", q35:"B", q36:"B", q37:"B", q38:"B", q39:"B", q40:"B"
+  };
+  const BLOOM = {
+    q1:"Understanding", q2:"Remembering", q3:"Applying", q4:"Understanding",
+    q5:"Understanding", q6:"Analyzing", q7:"Understanding", q8:"Evaluating",
+    q9:"Remembering", q10:"Remembering", q11:"Applying", q12:"Applying",
+    q13:"Applying", q14:"Understanding", q15:"Analyzing", q16:"Applying",
+    q17:"Applying", q18:"Remembering", q19:"Remembering", q20:"Applying",
+    q21:"Analyzing", q22:"Analyzing", q23:"Applying", q24:"Analyzing",
+    q25:"Remembering", q26:"Analyzing", q27:"Evaluating", q28:"Remembering",
+    q29:"Analyzing", q30:"Applying", q31:"Analyzing", q32:"Applying",
+    q33:"Evaluating", q34:"Evaluating", q35:"Synthesis", q36:"Understanding",
+    q37:"Creating", q38:"Analyzing", q39:"Evaluating", q40:"Synthesis"
+  };
+  const DOMAIN = {
+    q1:"K", q2:"K", q3:"S", q4:"K", q5:"K", q6:"A", q7:"K", q8:"A",
+    q9:"K", q10:"K", q11:"S", q12:"S", q13:"S", q14:"K", q15:"S", q16:"S",
+    q17:"S", q18:"K", q19:"K", q20:"S", q21:"S", q22:"K", q23:"S", q24:"S",
+    q25:"K", q26:"S", q27:"A", q28:"K", q29:"S", q30:"S", q31:"A", q32:"S",
+    q33:"A", q34:"A", q35:"A", q36:"K", q37:"A", q38:"S", q39:"A", q40:"A"
+  };
+
+  // ===== TOGGLE ANSWERS =====
+  function toggleAnswers(){
+    const b = document.getElementById('ansBody');
+    b.style.display = (b.style.display === 'none') ? 'block' : 'none';
+  }
+
+  // ===== WORD REPORT GENERATOR =====
+  function downloadWordReport(){
+    const name = document.getElementById('sname').value || '____________________';
+    const cls  = document.getElementById('sclass').value || '______';
+    const no   = document.getElementById('sno').value || '___';
+    const date = document.getElementById('sdate').value || 'August 6, 2026';
+
+    // Collect student selections
+    let studentAns = {}, correctCount = 0, kCount = 0, sCount = 0, aCount = 0;
+    for (let i = 1; i <= 40; i++){
+      const sel = document.querySelector('input[name="q' + i + '"]:checked');
+      studentAns['q' + i] = sel ? sel.id.slice(-1).toUpperCase() : '';
+      if (studentAns['q' + i] === ANSWERS['q' + i]) correctCount++;
+      const d = DOMAIN['q' + i];
+      if (d === 'K') kCount++;
+      else if (d === 'S') sCount++;
+      else if (d === 'A') aCount++;
+    }
+    const pct = ((correctCount / 40) * 100).toFixed(1);
+    let grade = '';
+    if (correctCount >= 36) grade = 'A — Excellent / ดีเยี่ยม';
+    else if (correctCount >= 32) grade = 'B+ — Very Good / ดีมาก';
+    else if (correctCount >= 28) grade = 'B — Good / ดี';
+    else if (correctCount >= 24) grade = 'C+ — Fairly Good / ค่อนข้างดี';
+    else if (correctCount >= 20) grade = 'C — Fair / พอใช้';
+    else if (correctCount >= 16) grade = 'D+ — Poor / อ่อน';
+    else grade = 'D — Needs Improvement / ต้องปรับปรุง';
+
+    // Build HTML for Word doc
+    let rows = '';
+    for (let i = 1; i <= 40; i++){
+      const correct = (studentAns['q' + i] === ANSWERS['q' + i]);
+      rows += '<tr>'
+        + '<td>' + i + '</td>'
+        + '<td>' + ANSWERS['q' + i] + '</td>'
+        + '<td>' + (studentAns['q' + i] || '—') + '</td>'
+        + '<td>' + (correct ? '✔ Correct' : '✘ Incorrect') + '</td>'
+        + '<td>' + DOMAIN['q' + i] + '</td>'
+        + '<td>' + BLOOM['q' + i] + '</td>'
+        + '</tr>';
+    }
+
+    const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<title>Academic Grading Report</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 10pt; color: #1c2b3a; }
+  h1 { font-size: 16pt; color: #0b1d33; text-align: center; margin-bottom: 2px; }
+  h2 { font-size: 12pt; color: #1e4d7b; text-align: center; margin-top: 0; font-weight: normal; }
+  h3 { font-size: 11pt; color: #0b1d33; border-bottom: 2px solid #f5b942; padding-bottom: 4px; }
+  .header { text-align: center; border-bottom: 3px solid #0b1d33; padding-bottom: 10px; margin-bottom: 14px; }
+  .meta { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  .meta td { border: 1px solid #999; padding: 6px 8px; font-size: 10pt; }
+  .meta td.lbl { background: #eef4fb; font-weight: bold; width: 140px; }
+  table.grade { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  table.grade th { background: #0b1d33; color: #fff; border: 1px solid #0b1d33; padding: 7px 8px; font-size: 10pt; }
+  table.grade td { border: 1px solid #999; padding: 6px 8px; font-size: 10pt; }
+  table.grade tr:nth-child(even) { background: #f5f8fc; }
+  .correct { color: #1a8a5c; font-weight: bold; }
+  .incorrect { color: #c24f32; font-weight: bold; }
+  .summary { background: #eef4fb; border: 1px solid #0b1d33; padding: 10px 12px; margin: 12px 0; }
+  .summary b { color: #0b1d33; }
+  .score-box { text-align: center; border: 3px double #0b1d33; padding: 14px; margin: 14px 0; }
+  .score-box .big { font-size: 22pt; font-weight: bold; color: #0b1d33; }
+  .footer-note { font-size: 9pt; color: #5b6b7c; margin-top: 16px; border-top: 1px solid #ccc; padding-top: 6px; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>ACADEMIC GRADING REPORT</h1>
+    <h2>MEASURING THE COSMOS: INTERSTELLAR DISTANCES & LIGHT-YEARS<br>การวัดจักรวาล: ระยะห่างระหว่างดวงดาวและปีแสง</h2>
+    <div style="font-size:10pt; color:#5b6b7c;">Grade 7-9 Bilingual Science Exam | 35 Minutes | 40 Questions | Date: ` + date + `</div>
+  </div>
+
+  <table class="meta">
+    <tr>
+      <td class="lbl">Student Name / ชื่อ-นามสกุล</td><td>` + name + `</td>
+      <td class="lbl">Class / Sec</td><td>` + cls + `</td>
+    </tr>
+    <tr>
+      <td class="lbl">No.</td><td>` + no + `</td>
+      <td class="lbl">Date / วันที่</td><td>` + date + `</td>
+    </tr>
+  </table>
+
+  <div class="score-box">
+    <div>Total Score / คะแนนรวม</div>
+    <div class="big">` + correctCount + ` / 40</div>
+    <div style="font-size:11pt;">Percentage: ` + pct + `% &nbsp;|&nbsp; Grade: ` + grade + `</div>
+  </div>
+
+  <div class="summary">
+    <b>Skill Distribution Summary / สรุปการกระจายทักษะ:</b><br>
+    Knowledge (K) — ความรู้: ` + kCount + ` items &nbsp;|&nbsp;
+    Process Skills (S) — ทักษะกระบวนการ: ` + sCount + ` items &nbsp;|&nbsp;
+    Scientific Attitudes (A) — เจตคติทางวิทยาศาสตร์: ` + aCount + ` items<br>
+    <b>Bloom's Taxonomy:</b> Remembering · Understanding · Applying · Analyzing · Evaluating · Synthesis · Creating
+  </div>
+
+  <h3>Item-by-Item Grading / การให้คะแนนรายข้อ</h3>
+  <table class="grade">
+    <thead>
+      <tr>
+        <th>Q#</th><th>Answer Key</th><th>Student Answer</th><th>Result</th><th>Domain</th><th>Bloom's Level</th>
+      </tr>
+    </thead>
+    <tbody>
+` + rows + `
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    Generated from the Light Years Quiz Bilingual Science Exam — CLIL Integrated Academic UI.<br>
+    สร้างจากข้อสอบวิทยาศาสตร์สองภาษา เรื่องปีแสง — การจัดการเรียนรู้แบบ CLIL
+  </div>
+</body>
+</html>`;
+
+    const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Academic_Grading_Report_' + (name.replace(/\s+/g, '_') || 'Student') + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
